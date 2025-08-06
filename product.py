@@ -457,4 +457,6 @@ def get_visual():
                  "name":asteroid_details["Name"]}})
 
 if __name__ == "__main__":
-    app.run(debug=True)
+    # Use environment variables for host and port (required for Render)
+    port = int(os.environ.get("PORT", 5000))
+    app.run(host="0.0.0.0", port=port, debug=False)
